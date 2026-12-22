@@ -103,6 +103,22 @@ def fetch_profile(user_id: str, api_key: str) -> dict:
     return resp.json()
 
 
+def check_profile(data) -> dict:
+    """Refuse a reply that is not a full profile, so the last good card stays online."""
+    if not isinstance(data, dict) or not data.get("nom"):
+        raise RuntimeError("Root-Me reply without a profile")
+    try:
+        score = int(data["score"])
+        int(data["position"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise RuntimeError("Root-Me reply without a score or a rank") from exc
+    validations = data.get("validations")
+    # Points come from solved challenges: points without any means a partial reply
+    if not isinstance(validations, (list, dict)) or (score and not validations):
+        raise RuntimeError("Root-Me reply without the solved challenges")
+    return data
+
+
 def font_faces() -> str:
     """Embed the two fonts, since an SVG shown through <img> loads nothing external."""
     faces = ""
@@ -240,20 +256,15 @@ def main():
             sys.exit(1)
 
         try:
-            data = fetch_profile(user_id, api_key)
+            data = check_profile(fetch_profile(user_id, api_key))
         except Exception as exc:
             print(f"ERROR fetching Root-Me profile: {exc}", file=sys.stderr)
             sys.exit(1)
 
-    nom = data.get("nom", "unknown")
-    score = data.get("score", "?")
-    position = data.get("position", "?")
-    validations = data.get("validations", [])
-    if isinstance(validations, (list, dict)):
-        nb_challenges = len(validations)
-    else:
-        nb_challenges = 0
-
+    nom = data["nom"]
+    score = data["score"]
+    position = data["position"]
+    nb_challenges = len(data["validations"])
     rang = data.get("rang", "")
 
     out_dir.mkdir(parents=True, exist_ok=True)
