@@ -15,9 +15,9 @@ TypeScript, JavaScript, Python, Java, C#, PHP, SQL, GDScript, HTML, CSS
 - **Databases**: PostgreSQL, MySQL, Microsoft SQL Server, Oracle, MongoDB, Neo4j, Redis
 
 ### AI and Media
-- **Language and documents**: speech recognition (Whisper), OCR, NER, LLM-as-a-Judge, LoRA fine-tuning
-- **Voice and audio**: text-to-speech and voice cloning (Coqui XTTS, Orpheus, Fish Speech, Chatterbox), stem separation (UVR, Demucs)
-- **Vision**: YOLOv8, Stable Diffusion, background removal (InSPyReNet)
+- **Language and documents**: speech recognition (Whisper), OCR, NER, LLM-as-a-Judge, model fine-tuning
+- **Audio**: source separation, word-level timing for subtitles
+- **Vision**: object detection (YOLOv8)
 - **Video**: Remotion, MoviePy, FFmpeg
 
 ### 3D
